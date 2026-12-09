@@ -190,6 +190,9 @@
   .offer h2 { color: #fff; font-size: 32px; line-height: 1.2; }
   .old-price { color: #FCA5A5; text-decoration: line-through; text-decoration-thickness: 2px; }
   .today-badge { display: inline-block; background: #DC2626; color: #fff; font-weight: 900; font-size: 15px; letter-spacing: 2px; padding: 8px 18px; border-radius: 999px; box-shadow: 0 4px 14px rgba(220,38,38,.45); }
+  .cd-box { background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.3); border-radius: 14px; padding: 12px 14px; margin: 14px auto 0; max-width: 340px; }
+  .cd-label { font-size: 12px; letter-spacing: 2px; font-weight: 800; color: #FDE68A; }
+  .cd-time { font-size: 34px; font-weight: 900; letter-spacing: 2px; font-variant-numeric: tabular-nums; line-height: 1.1; margin-top: 2px; }
   .bonus-head .val s { color: #DC2626; text-decoration-color: #DC2626; }
   .vrow { width: 100%; background: none; border: none; border-bottom: 1px solid rgba(255,255,255,.15); color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 15px; padding: 12px 4px; cursor: pointer; font-family: inherit; text-align: left; transition: background .15s ease; }
   .vrow:hover { background: rgba(255,255,255,.06); }
@@ -569,6 +572,7 @@
       <div class="vdetail">Si no es lo que esperabas, te devolvemos el 100% de tu dinero. Sin preguntas.</div>
       <p class="total">Valor total: <s class="old-price">$<span class="count" data-to="100">0</span></s></p>
       <p style="margin:10px 0 0;"><span class="today-badge">🔥 SOLO POR HOY</span></p>
+      <div class="cd-box"><div class="cd-label">LA OFERTA DE HOY TERMINA EN</div><div class="cd-time" id="cdTimer">--:--:--</div></div>
       <p class="price"><small>US$</small><span class="count" data-to="17">0</span></p>
       <p class="per">Pago único. Sin suscripciones.</p>
       <div style="margin-top:20px;"><a class="btn pulse" href="https://pay.hotmart.com/C108831261S?off=wg1xcnyg">SÍ, QUIERO MIS 37 PROTOCOLOS <span class="arr">→</span></a></div>
@@ -1076,6 +1080,22 @@
   document.addEventListener('visibilitychange', function () { running = !document.hidden; });
   init();
   requestAnimationFrame(tick);
+})();
+</script>
+<script>
+/* ---------- Cuenta atrás: la oferta de hoy termina a medianoche ---------- */
+(function () {
+  var el = document.getElementById('cdTimer');
+  if (!el) return;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function tick() {
+    var now = new Date();
+    var end = new Date(now); end.setHours(24, 0, 0, 0);
+    var s = Math.floor((end - now) / 1000);
+    el.textContent = pad(Math.floor(s / 3600)) + ':' + pad(Math.floor((s % 3600) / 60)) + ':' + pad(s % 60);
+  }
+  tick();
+  setInterval(tick, 1000);
 })();
 </script>
 </body>
