@@ -261,6 +261,23 @@
   /* ---------- Nieve interactiva de temporada ---------- */
   #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1288574769699411');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1288574769699411&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -1096,6 +1113,29 @@
   }
   tick();
   setInterval(tick, 1000);
+})();
+</script>
+<script>
+/* Eventos de Meta para la landing de Protocolos Claros.
+   ViewContent: el visitante vio la oferta (US$17).
+   InitiateCheckout: hizo clic en un botón de compra. */
+(function () {
+  if (typeof fbq !== 'function') return;
+  fbq('track', 'ViewContent', {
+    content_name: 'Protocolos Claros',
+    content_type: 'product',
+    value: 17.00,
+    currency: 'USD'
+  });
+  document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      fbq('track', 'InitiateCheckout', {
+        content_name: 'Protocolos Claros',
+        value: 17.00,
+        currency: 'USD'
+      });
+    });
+  });
 })();
 </script>
 </body>
