@@ -1148,5 +1148,23 @@ src="https://www.facebook.com/tr?id=1288574769699411&ev=PageView&noscript=1"
 checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel')
 </script>
 <!-- HOTMART - Sales Funnel Widget -->
+
+<!-- UTM -> checkout Hotmart (2026-12-11): pasa las etiquetas del anuncio al enlace de pago
+     para cruzar cada venta con su anuncio (utm_id). Solo lista blanca utm_*; sin UTM no cambia nada. -->
+<script>
+(function () {
+  var permitidos = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id'];
+  var params = new URLSearchParams(window.location.search);
+  var pares = [];
+  permitidos.forEach(function (k) {
+    var v = params.get(k);
+    if (v) pares.push(k + '=' + encodeURIComponent(v));
+  });
+  if (!pares.length) return;
+  document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function (a) {
+    a.href += (a.href.indexOf('?') === -1 ? '?' : '&') + pares.join('&');
+  });
+})();
+</script>
 </body>
 </html>
